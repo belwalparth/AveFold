@@ -1,6 +1,7 @@
 import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { handleChat, MAX_BODY_BYTES } from '../lib/chat.mjs';
+import { securityHeaders, normalizeHtml } from '../lib/security-headers.mjs';
 
 const port = Number(process.env.PORT || 3000);
 const server = createServer(async (req, res) => {
@@ -30,8 +31,9 @@ const server = createServer(async (req, res) => {
     const files = { '/': ['index.html', 'text/html; charset=utf-8'], '/index.html': ['index.html', 'text/html; charset=utf-8'], '/resume.pdf': ['Parth_Belwal_AI_Engineer.pdf', 'application/pdf'] };
     const file = files[url.pathname];
     if (!file || !['GET', 'HEAD'].includes(req.method)) { res.writeHead(404); res.end('Not found'); return; }
-    const data = await readFile(new URL(`../${file[0]}`, import.meta.url));
-    res.writeHead(200, { 'Content-Type': file[1], 'Cache-Control': 'no-store', 'X-Content-Type-Options': 'nosniff' });
+    const source = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+    const data = file[0] === 'index.html' ? normalizeHtml(source) : await readFile(new URL(`../${file[0]}`, import.meta.url));
+    res.writeHead(200, { ...securityHeaders(source, { production: false }), 'Content-Type': file[1], 'Cache-Control': 'no-store' });
     res.end(req.method === 'HEAD' ? undefined : data);
   } catch { res.writeHead(500); res.end('Unable to complete the request.'); }
 });

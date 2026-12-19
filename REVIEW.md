@@ -157,3 +157,16 @@ Status: deployed and verified on 19 December 2026, following the user's explicit
 - Firefox, WebKit, physical mobile keyboard behavior, real browser zoom and manual screen-reader checks were not performed. Chromium, automated accessibility scans and Lighthouse do not establish complete accessibility or device coverage.
 - The live grounding sample does not cover every planned question or all prompt-injection variations. Model mistakes remain possible; the UI labels answers as AI-generated and asks visitors to check the resume.
 - Custom domains, external monitoring and Git-based automatic deployment are outside the completed deployment setup. The provided `vercel.app` production aliases are live.
+
+## Checkpoint 5 — security hardening
+
+Status: implemented and deployed following the user's “work it” instruction. Public URL remains https://avefold-five.vercel.app/; release `dpl_DVg9Ta9tUp8ob8Ke3nPttdQpni4L` is READY and promoted.
+
+- Replaced broad inline script/style permissions with exact hashes, blocked inline attributes and dangerous embedding, and enabled Trusted Types in supporting browsers. Added build-time freshness checks and equivalent local preview headers.
+- Added a five-second handler body-read deadline, quoted all visitor history as untrusted data, and added fixed-schema operational failure logs plus generated request IDs. No chat content or secrets enter application logs.
+- Configured and read back an AveFold-only native Vercel rule for API 5xx and function-invocation anomalies, medium severity, with owner notifications enabled. No billing plan upgrade or external recipient was added. Delivery remains untested.
+- 35 backend/security tests, 21 browser behavior checks, five enforced-policy browser checks and 23 public HTTP probes passed: 84 automated checks. Browser suites passed against the actual public strict policy; HTTP probes made no LLM calls.
+- Six bounded live `gpt-5.4-nano` evaluations passed, including forged history and encoded/policy overrides. A separate hosted education smoke check passed before promotion.
+- Production error scan found zero error-level records in the checked ten-minute window.
+
+See [SECURITY.md](SECURITY.md) for the threat boundary, exact controls, reproducible checks and coverage limits. This follow-up does not claim an independent penetration test, exhaustive model safety, cross-browser certification or confirmed notification delivery.

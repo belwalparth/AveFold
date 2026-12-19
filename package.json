@@ -5,10 +5,13 @@
   "type": "module",
   "engines": { "node": ">=22" },
   "scripts": {
+    "security:headers": "node scripts/update-security-headers.mjs",
     "build": "node scripts/build.mjs",
     "dev": "node --env-file-if-exists=.env scripts/dev.mjs",
     "test": "node --test",
     "test:browser": "node scripts/review-browser.mjs",
+    "test:security:live": "node --env-file-if-exists=.env scripts/security-eval.mjs",
+    "test:security:public": "node scripts/probe-public-security.mjs",
     "test:live": "node --env-file-if-exists=.env scripts/live-smoke.mjs"
   }
 }

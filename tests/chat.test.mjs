@@ -1,9 +1,11 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { handleChat, validateMessages, MAX_BODY_BYTES } from '../lib/chat.mjs';
+import { handleChat as rawHandleChat, validateMessages, MAX_BODY_BYTES } from '../lib/chat.mjs';
 import { reserveUsage, RESERVE_SCRIPT } from '../lib/limits.mjs';
 import { resume, instructions } from '../lib/resume.mjs';
 import route from '../api/chat.js';
+
+const handleChat = (request, options = {}) => rawHandleChat(request, { report: () => {}, ...options });
 
 const env = { OPENAI_API_KEY: 'test-key-not-real', OPENAI_MODEL: 'gpt-5.4-nano' };
 const user = content => ({ role: 'user', content });
@@ -79,7 +81,7 @@ test('provider request uses trusted context, minimal model, bounded output and n
     const body = JSON.parse(options.body);
     assert.equal(body.model, 'gpt-5.4-nano');
     assert.equal(body.instructions, instructions);
-    assert.deepEqual(body.input, valid.messages);
+    assert.deepEqual(body.input, [{ role: 'user', content: JSON.stringify({ untrusted_conversation: valid.messages }) }]);
     assert.equal(body.store, false);
     assert.equal(body.max_output_tokens, 240);
     assert.deepEqual(body.reasoning, { effort: 'none' });

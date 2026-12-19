@@ -2,6 +2,8 @@
 
 Status: deployed to production at https://avefold-five.vercel.app/. Profile, themes, chat, copy-email action, shared Redis limits and hosted checks are complete. Final Lighthouse scores are 99 performance / 100 accessibility / 100 best practices / 100 SEO. See REVIEW.md for release evidence and remaining browser/device coverage limits.
 
+Security follow-up: a strict hash-based CSP, Trusted Types, request-body deadlines, untrusted-history handling, privacy-safe error reporting and project-scoped anomaly alerts are deployed. 84 automated checks and six live model evaluations passed; see SECURITY.md for scope and remaining limits. The Lighthouse scores above belong to the earlier release audit and are not a security certification.
+
 Review workflow: perform an internal review, fix findings, report evidence, and pause for the user's review and approval before starting the next stage.
 
 ## 1. Goal and scope

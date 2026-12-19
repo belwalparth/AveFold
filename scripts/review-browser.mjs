@@ -18,9 +18,12 @@ function run(args, input) {
 
 let session;
 try {
+  const base = process.env.AVEFOLD_REVIEW_URL || 'http://localhost:3000';
+  const url = new URL(base);
+  if (url.origin !== base || !(['http:', 'https:'].includes(url.protocol))) throw new Error('Use an origin-only review URL.');
   session = run(['session', 'id', '--scope', 'worktree', '--prefix', 'avefold-check']);
   if (!/^[\w-]+$/.test(session)) throw new Error('Invalid review session ID');
-  console.log(run(['--session', session, 'open', 'http://localhost:3000']));
+  console.log(run(['--session', session, 'open', base]));
   const suite = await readFile(new URL('./browser-checks.js', import.meta.url), 'utf8');
   console.log(run(['--session', session, 'eval', '--stdin'], suite));
 } catch (error) {

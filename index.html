@@ -152,6 +152,7 @@
     .social-links .icon { width: 13px; height: 13px; }
     .copy-email { margin-top: 9px; padding: 8px 12px; min-height: 44px; font-size: .72rem; }
     .copy-status { min-height: 1.6em; margin-top: 7px; color: var(--muted); font-size: .72rem; }
+    .copy-buffer { position: fixed; top: 0; left: 0; opacity: 0; pointer-events: none; }
     .closing { display: flex; justify-content: space-between; align-items: center; gap: 20px; background: var(--soft); border-top: 1px solid var(--line); padding: 20px 62px; }
     .closing p { font-size: .75rem; color: var(--muted); }
     .closing a { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-size: .75rem; white-space: nowrap; }
@@ -652,7 +653,7 @@
         field.value = EMAIL;
         field.readOnly = true;
         field.setAttribute('aria-label', 'Email address to copy');
-        field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+        field.className = 'copy-buffer';
         document.body.append(field);
         let success = false;
         try { field.focus(); field.select(); field.setSelectionRange(0, EMAIL.length); success = document.execCommand('copy'); }

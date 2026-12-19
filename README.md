@@ -4,6 +4,8 @@ Implementation of the developer profile in [PLAN.md](PLAN.md).
 
 Live: **https://avefold-five.vercel.app/**. The profile, day/night themes, resume chat interface and copy-email action are deployed and verified. See [REVIEW.md](REVIEW.md) for release evidence and device/browser coverage limits.
 
+Security hardening and the latest verification record are in [SECURITY.md](SECURITY.md). The deployed policy allows only the exact approved inline code hashes; builds reject stale hashes. API failures use redacted structured logs and support request IDs. A project-scoped Vercel anomaly monitor has owner notifications enabled; delivery has not been end-to-end tested.
+
 ## Preview
 
 ```sh
@@ -52,6 +54,8 @@ Shared limits reserve six requests per IP per minute and 100 total requests per 
 
 `npm run build` copies only `index.html` and the supplied PDF into `public/`. Hosting configuration publishes this directory and the separate serverless endpoint. `.vercelignore` excludes credentials, local artifacts and review material from source uploads.
 
+Run `npm run security:headers` after editing inline CSS or JavaScript, then run tests and the build before uploading a release. The generated CSP stays in `vercel.json` so Vercel receives it before its build starts. Do not add broad inline/eval permissions to work around a hash mismatch.
+
 Production is the `avefold` project in the `belwalparth` team, backed by the `avefold-limits` Upstash Redis free-plan resource in `iad1`. Automatic paid upgrades were disabled during provisioning. The server uses `gpt-5.4-nano`; the configured site-wide limit is 100 requests per UTC day, with six requests per IP per minute.
 
 For a subsequent manual release, verify the project and stage a production build before promoting the tested deployment URL:
@@ -70,5 +74,7 @@ The explicit shared-storage check is `scripts/check-redis.mjs`. Load the Redis e
 ## Content maintenance
 
 The original PDF is the source of truth. Update `lib/resume.mjs` and the visible profile in `index.html` together when the resume changes. Preserve the evaluation context of project metrics and explicitly qualify them as resume-reported. Do not add unsupported employment, availability, or salary claims. Run automated checks and a small manual grounding review after content changes.
+
+For security checks, `npm run test:security:public` makes bounded production validation requests with no LLM calls. `npm run test:security:live` makes six small paid evaluations using the configured minimal model. Browser reviews accept `AVEFOLD_REVIEW_URL`; restart the local development server after backend changes.
 
 API integration follows the [OpenAI Responses quickstart](https://developers.openai.com/api/docs/quickstart); the function uses the [Vercel Node.js Web handler](https://vercel.com/docs/functions/runtimes/node-js). Shared limits use the [Upstash Redis REST API](https://upstash.com/docs/redis/features/restapi).

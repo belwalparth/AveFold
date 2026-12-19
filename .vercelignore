@@ -11,9 +11,14 @@ artifacts
 tests
 README.md
 REVIEW.md
+SECURITY.md
 PLAN.md
 scripts/browser-checks.js
 scripts/review-browser.mjs
 scripts/dev.mjs
 scripts/live-smoke.mjs
 scripts/check-redis.mjs
+scripts/update-security-headers.mjs
+scripts/browser-security-checks.js
+scripts/security-eval.mjs
+scripts/probe-public-security.mjs
