@@ -1,6 +1,6 @@
 # Developer profile card implementation plan
 
-Status: resume content and the chatbot backend foundation passed the first checkpoint. The single-file profile, responsive design and theme controls are implemented and internally reviewed, awaiting the second checkpoint approval. Chat UI and deployment are pending. See REVIEW.md for stage evidence and remaining checks.
+Status: resume content/backend and profile/design checkpoints are approved. The chat interface, live endpoint integration and copy-email action are implemented and internally reviewed, awaiting the third checkpoint approval. Final release verification, shared Redis configuration and deployment are pending. See REVIEW.md for stage evidence and remaining checks.
 
 Review workflow: perform an internal review, fix findings, report evidence, and pause for the user's review and approval before starting the next stage.
 

@@ -150,9 +150,41 @@
     .social-links { display: flex; gap: 22px; margin-top: 10px; flex-wrap: wrap; }
     .social-links a { min-height: 44px; display: inline-flex; gap: 5px; align-items: center; font-size: .75rem; }
     .social-links .icon { width: 13px; height: 13px; }
+    .copy-email { margin-top: 9px; padding: 8px 12px; min-height: 44px; font-size: .72rem; }
+    .copy-status { min-height: 1.6em; margin-top: 7px; color: var(--muted); font-size: .72rem; }
     .closing { display: flex; justify-content: space-between; align-items: center; gap: 20px; background: var(--soft); border-top: 1px solid var(--line); padding: 20px 62px; }
     .closing p { font-size: .75rem; color: var(--muted); }
     .closing a { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-size: .75rem; white-space: nowrap; }
+
+    /* Resume assistant: a nonmodal panel, with an independently scrolling log. */
+    .chat-panel { position: fixed; z-index: 20; right: 18px; bottom: 18px; width: min(420px, calc(100% - 36px)); height: min(650px, calc(100dvh - 36px)); display: flex; flex-direction: column; overflow-y: auto; overscroll-behavior: contain; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; box-shadow: 0 16px 65px #0003; }
+    .chat-header { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 17px 18px 12px; border-bottom: 1px solid var(--line); flex: none; }
+    .chat-header h2 { font: 600 1rem/1.4 var(--sans); letter-spacing: -.02em; }
+    .chat-header p { color: var(--muted); font-size: .69rem; margin-top: 3px; }
+    .chat-close { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--soft); flex: none; }
+    .chat-messages { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; padding: 18px; scroll-padding: 16px; }
+    .chat-intro p { font-size: .8rem; color: var(--muted); }
+    .chat-intro .chat-privacy { font-size: .68rem; margin-top: 12px; }
+    .chat-starters { display: grid; gap: 8px; margin-top: 18px; }
+    .chat-starters button { min-height: 44px; padding: 10px 12px; text-align: left; font-size: .76rem; background: var(--soft); border: 1px solid var(--line); border-radius: 8px; }
+    .chat-message { margin-top: 16px; border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--soft); overflow-wrap: anywhere; }
+    .chat-message[data-role="assistant"] { background: var(--surface); border-left: 3px solid var(--accent); }
+    .chat-message-label { font: 600 .65rem/1.6 var(--mono); color: var(--muted); margin-bottom: 5px; }
+    .chat-message-text { font-size: .8rem; line-height: 1.7; white-space: pre-wrap; }
+    .chat-message-note { font-size: .68rem; color: var(--muted); margin-top: 8px; }
+    .chat-state { padding: 8px 18px; color: var(--muted); font-size: .75rem; flex: none; }
+    .chat-error { margin: 0 18px 10px; padding: 10px 12px; border: 1px solid var(--accent); border-radius: 8px; background: var(--accent-soft); font-size: .75rem; flex: none; }
+    .chat-retry { min-height: 44px; border: 0; padding: 7px 0; background: transparent; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
+    .chat-composer { border-top: 1px solid var(--line); padding: 12px 18px 16px; flex: none; }
+    .chat-composer label { display: block; font-size: .72rem; font-weight: 600; margin-bottom: 6px; }
+    .chat-composer textarea { width: 100%; min-height: 70px; max-height: 120px; resize: vertical; display: block; background: var(--surface); color: var(--text); border: 1px solid var(--muted); border-radius: 7px; padding: 10px; font: 16px/1.4 var(--sans); }
+    .chat-composer textarea:focus-visible { outline: 3px solid var(--focus); outline-offset: 2px; }
+    .chat-composer textarea::placeholder { color: var(--muted); opacity: 1; }
+    .chat-composer textarea[readonly] { background: var(--soft); }
+    .chat-composer-actions { display: flex; justify-content: space-between; gap: 12px; margin-top: 9px; }
+    .chat-clear { min-height: 44px; padding: 7px 0; background: none; border: 0; font-size: .72rem; text-decoration: underline; text-underline-offset: 3px; }
+    .chat-hint { color: var(--muted); font-size: .65rem; margin-top: 7px; }
+    .chat-panel button:disabled { cursor: wait; opacity: .65; }
 
     /* Night palette */
     :root[data-theme="dark"] {
@@ -235,6 +267,22 @@
       .button { padding-inline: 12px; }
       .portrait-wrap { width: 90%; }
     }
+    @media (max-width: 40rem) {
+      .chat-panel { right: 8px; bottom: 8px; width: calc(100% - 16px); height: min(650px, calc(100dvh - 16px)); }
+      .chat-header { padding: 10px 14px; }
+      .chat-messages { padding: 14px; }
+      .chat-composer { padding: 10px 14px; }
+      .chat-error { margin-inline: 14px; }
+    }
+    @media (max-height: 500px) {
+      .chat-header { padding-block: 5px; }
+      .chat-composer { padding-block: 7px; }
+      .chat-composer textarea { min-height: 44px; max-height: 60px; }
+      .chat-composer-actions { margin-top: 5px; }
+      .chat-hint { margin-top: 2px; }
+      .chat-header p { display: none; }
+      .chat-messages { min-height: 50px; }
+    }
 
     /* Accessibility preferences */
     @media (prefers-reduced-motion: reduce) {
@@ -249,7 +297,7 @@
     @media print {
       body { background: white; color: black; }
       .site-wrap { width: 100%; }
-      .theme-controls, .header-nav, .portrait-wrap, .site-footer { display: none; }
+      .theme-controls, .header-nav, .portrait-wrap, .site-footer, .chat-panel, .chat-launcher, .copy-email, .copy-status { display: none; }
       .profile { border: 0; box-shadow: none; }
       .hero { display: block; padding: 20px; }
       .section { margin-inline: 20px; }
@@ -295,8 +343,9 @@
               <li>Python</li><li>FastAPI</li><li>LLM Engineering</li>
             </ul>
             <div class="actions">
-              <a class="button button-primary" href="mailto:f20212707p@alumni.bits-pilani.ac.in">Get in touch <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+              <a class="button button-primary" href="#contact">Get in touch <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
               <a class="button" href="./resume.pdf" download="Parth_Belwal_Resume.pdf">Resume <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg></a>
+              <button class="button chat-launcher" id="chat-launcher" type="button" aria-controls="chat-panel" aria-expanded="false" hidden>Ask about Parth <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 11a8 8 0 0 1-8 8H7l-4 3V7a4 4 0 0 1 4-4h6a8 8 0 0 1 8 8Z"/><path d="M8 10h8m-8 4h5"/></svg></button>
             </div>
             <p class="hero-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>Nainital, Uttarakhand, India</p>
           </div>
@@ -348,7 +397,7 @@
             <p class="education-degree">B.E. Electronics and Instrumentation Engineering</p>
             <p class="education-meta">2021 — 2025 · Pilani, Rajasthan</p>
           </section>
-          <section class="contact-block" id="contact" aria-labelledby="contact-title">
+          <section class="contact-block" id="contact" aria-labelledby="contact-title" tabindex="-1">
             <h2 id="contact-title">Let’s connect.</h2>
             <p class="contact-intro">Have a question about my work or an idea to share? I’d love to hear it.</p>
             <address class="contacts">
@@ -356,6 +405,8 @@
               <a href="tel:+918920227844"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 3 5-3 3c1 3 3 5 6 6l3-3 5 3-1 4C11 22 2 13 3 4l4-1Z"/></svg><span>+91 8920227844</span></a>
             </address>
             <div class="social-links"><a href="https://github.com/belwalparth" target="_blank" rel="noopener noreferrer" aria-label="Parth Belwal on GitHub (new tab)">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://www.linkedin.com/in/parth-belwal-960b85430/" target="_blank" rel="noopener noreferrer" aria-label="Parth Belwal on LinkedIn (new tab)">LinkedIn <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+            <button type="button" class="button copy-email" id="copy-email" hidden>Copy email <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 8V3H3v13h5"/></svg></button>
+            <p class="copy-status" id="copy-status" role="status" hidden></p>
           </section>
         </div>
         <footer class="closing"><p>Curiosity, a little code, and a lot of iteration.</p><a href="https://github.com/belwalparth" target="_blank" rel="noopener noreferrer" aria-label="Explore more of Parth's work on GitHub (new tab)">More on GitHub <span aria-hidden="true">↗</span></a></footer>
@@ -364,6 +415,32 @@
     <footer class="site-footer"><span>© <span id="year">2026</span> Parth Belwal</span><span class="footer-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8-4 4 4 4m14-8 4 4-4 4M14 4l-4 16"/></svg>Made with care. From Nainital.</span></footer>
     <p class="sr-only" id="theme-status" role="status"></p>
   </div>
+  <section class="chat-panel" id="chat-panel" aria-labelledby="chat-title" hidden>
+    <header class="chat-header">
+      <div><h2 id="chat-title">Ask about Parth</h2><p>AI-generated · Grounded in the resume</p></div>
+      <button type="button" class="chat-close" id="chat-close" aria-label="Close chat"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M6 18 18 6"/></svg></button>
+    </header>
+    <div class="chat-messages" id="chat-messages" role="log" aria-label="Conversation" aria-live="off" tabindex="0">
+      <div class="chat-intro" id="chat-intro">
+        <p>Curious about Parth’s projects, skills, or education? Ask a question or start here.</p>
+        <div class="chat-starters" id="chat-starters">
+          <button type="button" data-question="What has Parth built?">What has Parth built? <span aria-hidden="true">↗</span></button>
+          <button type="button" data-question="What are Parth's technical skills?">What are his skills? <span aria-hidden="true">↗</span></button>
+          <button type="button" data-question="What did Parth study?">What did he study? <span aria-hidden="true">↗</span></button>
+        </div>
+        <p class="chat-privacy">Questions are sent to OpenAI. This page keeps chat history in memory until you reload.</p>
+      </div>
+    </div>
+    <p class="chat-state" id="chat-loading" hidden>Reading the resume…</p>
+    <div class="chat-error" id="chat-error" hidden><p id="chat-error-text"></p><button type="button" class="chat-retry" id="chat-retry">Retry question</button></div>
+    <form class="chat-composer" id="chat-form">
+      <label for="chat-question">Your question</label>
+      <textarea id="chat-question" name="question" rows="2" maxlength="600" required placeholder="Ask about a project…" aria-describedby="chat-hint"></textarea>
+      <div class="chat-composer-actions"><button type="button" class="chat-clear" id="chat-clear">Clear conversation</button><button class="button button-primary" type="submit" id="chat-send" disabled>Send <span aria-hidden="true">↗</span></button></div>
+      <p class="chat-hint" id="chat-hint">600 characters max. AI can make mistakes; check the resume.</p>
+    </form>
+  </section>
+  <p class="sr-only" id="chat-announcement" role="status" aria-atomic="true"></p>
   <script>
     (() => {
       'use strict';
@@ -406,6 +483,198 @@
       document.getElementById('year').textContent = new Date().getFullYear();
       applyTheme();
       document.getElementById('theme-controls').hidden = false;
+    })();
+  </script>
+  <script>
+    (() => {
+      'use strict';
+      const EMAIL = 'f20212707p@alumni.bits-pilani.ac.in';
+      const CHAT = { endpoint: '/api/chat', timeout: 25000, maxQuestion: 600, maxAnswer: 1600, maxContext: 6000, maxBytes: 12000 };
+      const byId = id => document.getElementById(id);
+      const panel = byId('chat-panel');
+      const launcher = byId('chat-launcher');
+      const question = byId('chat-question');
+      const form = byId('chat-form');
+      const log = byId('chat-messages');
+      const intro = byId('chat-intro');
+      const errorBox = byId('chat-error');
+      const send = byId('chat-send');
+      const starters = [...byId('chat-starters').querySelectorAll('button')];
+      let conversation = [];
+      let active = null;
+      let generation = 0;
+      let failed = null;
+
+      function announce(text) { byId('chat-announcement').textContent = text; }
+      function updateComposer() {
+        send.disabled = Boolean(active) || !question.value.trim();
+        question.readOnly = Boolean(active);
+        log.setAttribute('aria-busy', String(Boolean(active)));
+        byId('chat-loading').hidden = !active;
+        starters.forEach(button => { button.disabled = Boolean(active); });
+      }
+      function scrollToLatest() { log.scrollTop = log.scrollHeight; }
+      function openChat() {
+        panel.hidden = false;
+        launcher.setAttribute('aria-expanded', 'true');
+        question.focus({ preventScroll: true });
+        scrollToLatest();
+      }
+      function closeChat() {
+        panel.hidden = true;
+        launcher.setAttribute('aria-expanded', 'false');
+        launcher.focus();
+      }
+      function addMessage(role, text) {
+        const row = document.createElement('div');
+        row.className = 'chat-message';
+        row.dataset.role = role;
+        const label = document.createElement('p');
+        label.className = 'chat-message-label';
+        label.textContent = role === 'user' ? 'You' : 'Parth’s resume assistant';
+        const content = document.createElement('p');
+        content.className = 'chat-message-text';
+        content.textContent = text;
+        row.append(label, content);
+        log.append(row);
+        scrollToLatest();
+        return row;
+      }
+      function requestMessages(text) {
+        const messages = [...conversation.slice(-6), { role: 'user', content: text }];
+        const encoder = new TextEncoder();
+        while (messages.length > 1 && (messages.reduce((sum, item) => sum + item.content.length, 0) > CHAT.maxContext || encoder.encode(JSON.stringify({ messages })).byteLength > CHAT.maxBytes)) messages.splice(0, 2);
+        return messages;
+      }
+      async function ask(text, retryRow = null) {
+        if (active) return;
+        text = text.trim();
+        if (!text || text.length > CHAT.maxQuestion) {
+          announce('Please enter a question of 600 characters or less.');
+          question.focus();
+          return;
+        }
+        const row = retryRow || addMessage('user', text);
+        row.querySelector('.chat-message-note')?.remove();
+        failed = null;
+        errorBox.hidden = true;
+        intro.hidden = true;
+        question.value = '';
+        const id = ++generation;
+        const controller = new AbortController();
+        let timedOut = false;
+        const timer = setTimeout(() => { timedOut = true; controller.abort(); }, CHAT.timeout);
+        active = { controller, timer };
+        updateComposer();
+        question.focus({ preventScroll: true });
+        announce('Reading the resume.');
+        try {
+          const response = await fetch(CHAT.endpoint, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ messages: requestMessages(text) }), signal: controller.signal
+          });
+          if (id !== generation) return;
+          if (timedOut) throw new DOMException('Timed out', 'TimeoutError');
+          let data;
+          try { data = await response.json(); } catch { throw new Error('The assistant sent an unreadable response. Please try again.'); }
+          if (id !== generation) return;
+          if (timedOut) throw new DOMException('Timed out', 'TimeoutError');
+          if (!data || typeof data !== 'object') throw new Error('The assistant sent an unreadable response. Please try again.');
+          if (!response.ok) throw new Error(typeof data.error === 'string' && data.error.length < 300 ? data.error : 'The assistant is unavailable. Please try again shortly.');
+          if (typeof data.answer !== 'string' || !data.answer.trim() || data.answer.length > CHAT.maxAnswer) throw new Error('The assistant could not finish that answer. Please try again.');
+          const answer = data.answer.trim();
+          conversation = [...conversation, { role: 'user', content: text }, { role: 'assistant', content: answer }].slice(-6);
+          addMessage('assistant', answer);
+          announce(`Parth’s resume assistant: ${answer}`);
+        } catch (error) {
+          if (id !== generation) return;
+          failed = { text, row };
+          const note = document.createElement('p');
+          note.className = 'chat-message-note';
+          note.textContent = 'Not answered. Retry or ask another question.';
+          row.append(note);
+          const message = timedOut || error.name === 'TimeoutError' ? 'That took too long. Please retry your question.' : error instanceof TypeError ? 'Could not connect. Check your connection and try again.' : error.message;
+          byId('chat-error-text').textContent = message;
+          errorBox.hidden = false;
+          announce(message);
+        } finally {
+          clearTimeout(timer);
+          if (id === generation) { active = null; updateComposer(); }
+        }
+      }
+      function clearConversation() {
+        generation++;
+        if (active) { clearTimeout(active.timer); active.controller.abort(); }
+        active = null;
+        conversation = [];
+        failed = null;
+        log.querySelectorAll('.chat-message').forEach(row => row.remove());
+        intro.hidden = false;
+        errorBox.hidden = true;
+        question.value = '';
+        updateComposer();
+        announce('Conversation cleared.');
+        question.focus();
+      }
+
+      launcher.addEventListener('click', openChat);
+      byId('chat-close').addEventListener('click', closeChat);
+      panel.addEventListener('keydown', event => { if (event.key === 'Escape') { event.preventDefault(); closeChat(); } });
+      form.addEventListener('submit', event => { event.preventDefault(); void ask(question.value); });
+      question.addEventListener('input', updateComposer);
+      question.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && !event.shiftKey && !event.isComposing) { event.preventDefault(); if (!active) form.requestSubmit(); }
+      });
+      byId('chat-retry').addEventListener('click', () => { if (failed) void ask(failed.text, failed.row); });
+      byId('chat-clear').addEventListener('click', clearConversation);
+      starters.forEach(button => button.addEventListener('click', () => { void ask(button.dataset.question); }));
+
+      // Follow the visual viewport so the composer stays above an on-screen keyboard.
+      function fitChat() {
+        if (!window.visualViewport) return;
+        const viewport = window.visualViewport;
+        const inset = matchMedia('(max-width: 40rem)').matches ? 8 : 18;
+        panel.style.height = `${Math.min(650, Math.max(0, viewport.height - inset * 2))}px`;
+        panel.style.bottom = `${Math.max(0, innerHeight - viewport.height - viewport.offsetTop) + inset}px`;
+      }
+      window.visualViewport?.addEventListener('resize', fitChat);
+      window.visualViewport?.addEventListener('scroll', fitChat);
+      window.addEventListener('resize', fitChat);
+      fitChat();
+      updateComposer();
+      launcher.hidden = false;
+
+      const copy = byId('copy-email');
+      const feedback = byId('copy-status');
+      let copying = false;
+      function fallbackCopy() {
+        const field = document.createElement('textarea');
+        field.value = EMAIL;
+        field.readOnly = true;
+        field.setAttribute('aria-label', 'Email address to copy');
+        field.style.cssText = 'position:fixed;top:0;left:0;opacity:0;pointer-events:none';
+        document.body.append(field);
+        let success = false;
+        try { field.focus(); field.select(); field.setSelectionRange(0, EMAIL.length); success = document.execCommand('copy'); }
+        finally { field.remove(); copy.focus({ preventScroll: true }); }
+        return success;
+      }
+      copy.addEventListener('click', async () => {
+        if (copying) return;
+        copying = true;
+        copy.setAttribute('aria-disabled', 'true');
+        feedback.textContent = '';
+        let success = false;
+        try {
+          if (navigator.clipboard?.writeText) { await navigator.clipboard.writeText(EMAIL); success = true; }
+        } catch { /* Try selection-based copy when clipboard permission is denied. */ }
+        if (!success) { try { success = fallbackCopy(); } catch {} }
+        feedback.textContent = success ? 'Email copied.' : 'Couldn’t copy. Select the email address above to copy it.';
+        copying = false;
+        copy.setAttribute('aria-disabled', 'false');
+      });
+      copy.hidden = false;
+      feedback.hidden = false;
     })();
   </script>
 </body>

@@ -8,6 +8,7 @@
     "build": "node scripts/build.mjs",
     "dev": "node --env-file-if-exists=.env scripts/dev.mjs",
     "test": "node --test",
+    "test:browser": "node scripts/review-browser.mjs",
     "test:live": "node --env-file-if-exists=.env scripts/live-smoke.mjs"
   }
 }
