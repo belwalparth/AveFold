@@ -1,0 +1,13 @@
+{
+  "name": "avefold-profile",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=22" },
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "dev": "node --env-file-if-exists=.env scripts/dev.mjs",
+    "test": "node --test",
+    "test:live": "node --env-file-if-exists=.env scripts/live-smoke.mjs"
+  }
+}

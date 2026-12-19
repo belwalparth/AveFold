@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Parth Belwal is a Software Engineer and BITS Pilani graduate building AI applications with Python, FastAPI and LLM APIs. Explore selected projects and get in touch.">
+  <meta name="theme-color" content="#edf1ef" id="theme-color">
+  <title>Parth Belwal — Software Engineer</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%23253835'/%3E%3Ctext x='32' y='41' fill='%23fff9ed' font-family='Georgia,serif' font-size='28' text-anchor='middle'%3EPB%3C/text%3E%3C/svg%3E">
+  <script>
+    // Apply the preference before paint; the page still works with storage blocked.
+    (() => {
+      let saved = null;
+      try { saved = localStorage.getItem('avefold-theme'); } catch {}
+      const theme = saved === 'light' || saved === 'dark' ? saved : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      document.documentElement.dataset.theme = theme;
+    })();
+  </script>
+  <style>
+    /* Design tokens */
+    :root {
+      color-scheme: light;
+      --page: #edf1ef;
+      --surface: #fcfbf7;
+      --text: #253835;
+      --muted: #5d6c67;
+      --line: #d4dad2;
+      --soft: #f0f1e9;
+      --accent: #984824;
+      --accent-soft: #f7e9dd;
+      --on-solid: #fcfbf7;
+      --solid: #253835;
+      --focus: #99612c;
+      --sky: #e2e9df;
+      --sun: #e9b77a;
+      --hill-back: #a6b5a1;
+      --hill-mid: #718d7a;
+      --hill-front: #3b5c4c;
+      --shadow: 0 18px 70px #20382c0b;
+      --radius: 22px;
+      --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+    }
+
+    /* Base and typography */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 24px; }
+    body { margin: 0; background: var(--page); color: var(--text); font: 16px/1.65 var(--sans); -webkit-font-smoothing: antialiased; }
+    a { color: inherit; text-underline-offset: 4px; text-decoration-thickness: 1px; }
+    a:hover { color: var(--accent); }
+    button { font: inherit; color: inherit; cursor: pointer; }
+    a, button { -webkit-tap-highlight-color: transparent; }
+    button, a { touch-action: manipulation; }
+    button:focus-visible, a:focus-visible, summary:focus-visible { outline: 3px solid var(--focus); outline-offset: 5px; }
+    h1, h2, h3, p { margin: 0; }
+    h1, h2, h3 { line-height: 1.15; }
+    h1 { font: 400 clamp(3.3rem, 7vw, 5.6rem)/1.02 var(--serif); letter-spacing: -.065em; }
+    h1 em { font-weight: 400; }
+    h2 { font: 400 clamp(1.8rem, 3vw, 2.35rem)/1.2 var(--serif); letter-spacing: -.035em; }
+    h3 { font-size: 1.1rem; font-weight: 600; letter-spacing: -.025em; }
+    ::selection { background: var(--accent-soft); color: var(--text); }
+    [hidden] { display: none !important; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
+    .skip-link { position: fixed; top: 12px; left: 12px; z-index: 10; padding: 10px 18px; background: var(--surface); transform: translateY(-160%); }
+    .skip-link:focus { transform: translateY(0); }
+    .eyebrow { font: 500 .69rem/1.6 var(--mono); text-transform: uppercase; letter-spacing: .13em; color: var(--muted); }
+    .muted { color: var(--muted); }
+    .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; flex: none; }
+
+    /* Layout */
+    .site-wrap { width: min(1080px, calc(100% - 64px)); margin-inline: auto; }
+    .site-header { display: flex; align-items: center; justify-content: space-between; gap: 20px; min-height: 108px; }
+    .brand { display: inline-flex; align-items: center; gap: 12px; text-decoration: none; }
+    .brand-mark { width: 36px; height: 36px; display: grid; place-items: center; border: 1px solid var(--text); border-radius: 50%; font: 15px var(--serif); }
+    .brand-name { font-size: .78rem; font-weight: 600; letter-spacing: -.01em; }
+    .header-actions { display: flex; gap: 30px; align-items: center; }
+    .header-nav { display: flex; gap: 24px; }
+    .header-nav a { display: inline-flex; align-items: center; min-height: 44px; text-decoration: none; font-size: .8rem; color: var(--muted); }
+    .profile { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+    .hero { display: grid; grid-template-columns: 1.35fr 1fr; gap: 54px; padding: 62px 62px 48px; align-items: center; }
+    .hero-copy { min-width: 0; }
+    .hero-copy .eyebrow { display: flex; align-items: center; gap: 9px; margin-bottom: 22px; }
+    .role-marker { width: 6px; height: 6px; background: var(--accent); border-radius: 50%; }
+    .hero-intro { max-width: 380px; color: var(--muted); margin-top: 24px; font-size: .96rem; line-height: 1.8; }
+    .skills { display: flex; gap: 8px; flex-wrap: wrap; list-style: none; margin: 25px 0 30px; padding: 0; }
+    .skills li { padding: 5px 11px; background: var(--soft); border: 1px solid var(--line); border-radius: 6px; font: .7rem/1.6 var(--mono); }
+    .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .button { min-height: 46px; display: inline-flex; justify-content: center; align-items: center; gap: 10px; padding: 10px 17px; border-radius: 7px; border: 1px solid var(--line); text-decoration: none; font-size: .79rem; font-weight: 600; background: transparent; transition: background .18s, color .18s, border-color .18s; }
+    .button-primary { background: var(--solid); color: var(--on-solid); border-color: var(--solid); }
+    .button:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); }
+    .hero-note { display: flex; gap: 7px; align-items: center; margin-top: 25px; color: var(--muted); font-size: .7rem; }
+    .hero-note .icon { width: 14px; height: 14px; }
+    .section { margin-inline: 62px; padding-block: 34px; border-top: 1px solid var(--line); }
+    .section-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; margin-bottom: 26px; }
+    .section-heading .eyebrow { white-space: nowrap; }
+    .about-grid { display: grid; grid-template-columns: 1.1fr 1fr; gap: 58px; }
+    .site-footer { display: flex; justify-content: space-between; align-items: center; gap: 15px; flex-wrap: wrap; padding: 24px 2px 38px; color: var(--muted); font-size: .7rem; }
+    .footer-note { display: inline-flex; gap: 7px; align-items: center; }
+    .footer-note svg { width: 13px; height: 13px; }
+
+    /* Theme controls */
+    .theme-controls { display: flex; align-items: center; gap: 8px; }
+    .theme-toggle { width: 65px; height: 34px; border: 1px solid var(--line); border-radius: 30px; background: var(--soft); padding: 3px; position: relative; }
+    .theme-toggle::before { content: ""; position: absolute; inset: -6px 0; }
+    .theme-knob { width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: var(--surface); color: var(--accent); box-shadow: 0 1px 4px #0002; transition: transform .2s; }
+    .theme-knob svg { width: 16px; height: 16px; }
+    .moon-icon { display: none; }
+    .system-theme { min-width: 44px; min-height: 44px; padding: 5px; background: none; border: 0; color: var(--muted); font: .65rem var(--mono); text-decoration: underline; text-underline-offset: 3px; }
+
+    /* Decorative initials portrait: all geometry is local SVG. */
+    .portrait { position: relative; width: 100%; aspect-ratio: 4/4.35; border-radius: 150px 150px 12px 12px; background: var(--sky); overflow: hidden; }
+    .portrait-scene { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .scene-sky { fill: var(--sky); }
+    .scene-orbit { stroke: var(--hill-back); fill: none; opacity: .6; }
+    .scene-sun { fill: var(--sun); }
+    .scene-moon-cutout { fill: var(--sky); opacity: 0; }
+    .scene-stars { fill: var(--sun); opacity: 0; }
+    .hill-back { fill: var(--hill-back); }
+    .hill-mid { fill: var(--hill-mid); }
+    .hill-front { fill: var(--hill-front); }
+    .portrait-initials { position: absolute; top: 31%; left: 0; width: 100%; text-align: center; color: var(--text); font: 400 clamp(4rem, 8vw, 6.5rem)/1 var(--serif); letter-spacing: -.08em; }
+    .portrait-label { position: absolute; bottom: 22px; left: 12px; right: 12px; text-align: center; color: #fcfbf7; font: .58rem/1.7 var(--mono); text-transform: uppercase; letter-spacing: .13em; }
+    .portrait-wrap { margin: 0; position: relative; }
+    .portrait-caption { display: flex; justify-content: space-between; align-items: center; margin-top: 14px; font: .6rem/1.5 var(--mono); color: var(--muted); }
+    .portrait-caption::after { content: "↗"; font-size: .95rem; }
+
+    /* Selected work */
+    .project { display: grid; grid-template-columns: 42px minmax(0, 1fr) auto; align-items: start; column-gap: 20px; padding: 23px 0; border-top: 1px solid var(--line); }
+    .project:first-child { padding-top: 0; border-top: none; }
+    .project:last-child { padding-bottom: 4px; }
+    .project-icon { width: 42px; height: 42px; display: grid; place-items: center; border: 1px solid var(--line); border-radius: 10px; background: var(--soft); color: var(--text); }
+    .project-icon svg { width: 21px; height: 21px; }
+    .project p { max-width: 540px; margin-top: 8px; color: var(--muted); font-size: .82rem; line-height: 1.75; }
+    .project .project-stack { margin-top: 10px; font: .64rem/1.6 var(--mono); color: var(--accent); }
+    .project-links { display: flex; align-items: center; gap: 8px; }
+    .project-link { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 44px; min-height: 44px; font-size: .7rem; text-decoration: none; }
+    .project-link .icon { width: 13px; height: 13px; }
+
+    /* Education and contact */
+    .about-grid h2 { margin-bottom: 21px; font-size: 1.75rem; }
+    .education-name { font-size: .85rem; font-weight: 600; }
+    .education-degree { margin-top: 7px; color: var(--muted); font-size: .8rem; max-width: 285px; }
+    .education-meta { margin-top: 13px; color: var(--muted); font: .67rem/1.6 var(--mono); }
+    .contact-intro { font-size: .8rem; color: var(--muted); margin-bottom: 13px; max-width: 290px; }
+    .contacts { display: flex; flex-direction: column; align-items: start; gap: 1px; font-style: normal; }
+    .contacts > a { min-height: 44px; display: inline-flex; align-items: center; gap: 9px; font-size: .79rem; max-width: 100%; }
+    .contact-text { overflow-wrap: anywhere; min-width: 0; }
+    .social-links { display: flex; gap: 22px; margin-top: 10px; flex-wrap: wrap; }
+    .social-links a { min-height: 44px; display: inline-flex; gap: 5px; align-items: center; font-size: .75rem; }
+    .social-links .icon { width: 13px; height: 13px; }
+    .closing { display: flex; justify-content: space-between; align-items: center; gap: 20px; background: var(--soft); border-top: 1px solid var(--line); padding: 20px 62px; }
+    .closing p { font-size: .75rem; color: var(--muted); }
+    .closing a { min-height: 44px; display: inline-flex; align-items: center; gap: 8px; font-size: .75rem; white-space: nowrap; }
+
+    /* Night palette */
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --page: #111d27;
+      --surface: #192831;
+      --text: #eef0e8;
+      --muted: #b0beb9;
+      --line: #3c5057;
+      --soft: #21353d;
+      --accent: #efb78c;
+      --accent-soft: #41352d;
+      --solid: #e7e9da;
+      --on-solid: #1c2e31;
+      --focus: #efb78c;
+      --sky: #263f4b;
+      --sun: #e8d5ac;
+      --hill-back: #526d70;
+      --hill-mid: #365755;
+      --hill-front: #1c3b3b;
+      --shadow: 0 18px 70px #0002;
+    }
+    [data-theme="dark"] .theme-knob { transform: translateX(30px); }
+    [data-theme="dark"] .sun-icon { display: none; }
+    [data-theme="dark"] .moon-icon { display: block; }
+    [data-theme="dark"] .scene-moon-cutout, [data-theme="dark"] .scene-stars { opacity: 1; }
+
+    /* Responsive layout */
+    @media (min-width: 64rem) { .hero { min-height: 515px; } }
+    @media (max-width: 55rem) {
+      .site-wrap { width: min(720px, calc(100% - 40px)); }
+      .hero { gap: 30px; padding: 42px 34px 36px; }
+      .section { margin-inline: 34px; }
+      .closing { padding-inline: 34px; }
+      .hero-intro { font-size: .85rem; }
+      .about-grid { gap: 28px; }
+      .project { grid-template-columns: 38px minmax(0, 1fr); column-gap: 16px; }
+      .project-links { grid-column: 2; margin-top: 5px; justify-content: start; gap: 20px; }
+    }
+    @media (max-width: 40rem) {
+      .site-wrap { width: calc(100% - 28px); }
+      .site-header { min-height: 84px; gap: 10px; }
+      .brand { gap: 8px; }
+      .brand-name { font-size: .72rem; }
+      .header-actions { gap: 12px; }
+      .header-nav { display: none; }
+      .theme-controls { gap: 1px; }
+      .theme-toggle { flex: none; }
+      .profile { border-radius: 16px; }
+      .hero { grid-template-columns: 1fr; padding: 32px 24px; gap: 30px; }
+      h1 { font-size: clamp(3.35rem, 12vw, 4.8rem); }
+      .hero-copy .eyebrow { margin-bottom: 18px; }
+      .hero-intro { max-width: 100%; margin-top: 20px; font-size: .9rem; }
+      .skills { margin-block: 22px 25px; gap: 6px; }
+      .skills li { font-size: .66rem; padding-inline: 9px; }
+      .hero-note { margin-top: 20px; }
+      .portrait-wrap { max-width: 300px; width: 80%; margin-inline: auto; }
+      .portrait { aspect-ratio: 1.1; border-radius: 140px 140px 10px 10px; }
+      .portrait-initials { font-size: 5.3rem; }
+      .section { margin-inline: 24px; padding-block: 28px; }
+      .section-heading { margin-bottom: 25px; }
+      .section-heading .eyebrow { font-size: .59rem; }
+      .project { column-gap: 13px; }
+      .project h3 { font-size: 1rem; line-height: 1.4; }
+      .project p { font-size: .8rem; }
+      .project-icon { width: 36px; height: 36px; }
+      .about-grid { grid-template-columns: 1fr; gap: 30px; }
+      .contact-block { border-top: 1px solid var(--line); padding-top: 28px; }
+      .education-degree { max-width: 100%; }
+      .closing { padding: 18px 24px; flex-wrap: wrap; gap: 4px; }
+      .closing p { max-width: 220px; }
+      .site-footer { padding: 20px 3px 28px; font-size: .65rem; gap: 10px; }
+    }
+    @media (max-width: 350px) {
+      .brand-name { display: none; }
+      .hero { padding-inline: 20px; }
+      .section { margin-inline: 20px; }
+      .section-heading { gap: 10px; }
+      .section-heading .eyebrow { letter-spacing: .06em; }
+      .button { padding-inline: 12px; }
+      .portrait-wrap { width: 90%; }
+    }
+
+    /* Accessibility preferences */
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+    }
+    @media (forced-colors: active) {
+      .profile, .button, .skills li, .project-icon, .theme-toggle { border: 1px solid CanvasText; }
+      .role-marker { background: CanvasText; }
+      .theme-knob { outline: 1px solid ButtonText; }
+    }
+    @media print {
+      body { background: white; color: black; }
+      .site-wrap { width: 100%; }
+      .theme-controls, .header-nav, .portrait-wrap, .site-footer { display: none; }
+      .profile { border: 0; box-shadow: none; }
+      .hero { display: block; padding: 20px; }
+      .section { margin-inline: 20px; }
+      .project, .about-grid { break-inside: avoid; }
+      .closing { padding-inline: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="site-wrap">
+    <header class="site-header">
+      <a href="#main" class="brand" aria-label="Parth Belwal, profile">
+        <span class="brand-mark" aria-hidden="true">pb.</span>
+        <span class="brand-name">Parth Belwal</span>
+      </a>
+      <div class="header-actions">
+        <nav class="header-nav" aria-label="Main navigation">
+          <a href="#work">Work</a>
+          <a href="#about">About</a>
+          <a href="#contact">Contact</a>
+        </nav>
+        <div class="theme-controls" hidden id="theme-controls">
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Night mode" aria-pressed="false">
+            <span class="theme-knob" aria-hidden="true">
+              <svg class="icon sun-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+              <svg class="icon moon-icon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>
+            </span>
+          </button>
+          <button type="button" class="system-theme" id="system-theme" aria-label="Use system theme">Auto</button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main" tabindex="-1">
+      <article class="profile" aria-labelledby="profile-name">
+        <header class="hero">
+          <div class="hero-copy">
+            <p class="eyebrow"><span class="role-marker" aria-hidden="true"></span>Software Engineer</p>
+            <h1 id="profile-name">Parth <em>Belwal.</em></h1>
+            <p class="hero-intro">Building AI applications with a focus on reliable outputs, thoughtful testing, and useful things.</p>
+            <ul class="skills" aria-label="Featured skills">
+              <li>Python</li><li>FastAPI</li><li>LLM Engineering</li>
+            </ul>
+            <div class="actions">
+              <a class="button button-primary" href="mailto:f20212707p@alumni.bits-pilani.ac.in">Get in touch <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg></a>
+              <a class="button" href="./resume.pdf" download="Parth_Belwal_Resume.pdf">Resume <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-4-4 4 4 4-4M5 16v5h14v-5"/></svg></a>
+            </div>
+            <p class="hero-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 0 1 14 0Z"/><circle cx="12" cy="10" r="2"/></svg>Nainital, Uttarakhand, India</p>
+          </div>
+          <figure class="portrait-wrap">
+            <div class="portrait" role="img" aria-label="PB, Parth Belwal's initials, over an illustrated mountain landscape">
+              <svg class="portrait-scene" viewBox="0 0 360 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+                <rect class="scene-sky" width="360" height="400"/>
+                <circle class="scene-orbit" cx="180" cy="181" r="132"/>
+                <circle class="scene-orbit" cx="180" cy="181" r="155"/>
+                <circle class="scene-sun" cx="241" cy="103" r="36"/>
+                <circle class="scene-moon-cutout" cx="255" cy="91" r="33"/>
+                <g class="scene-stars"><circle cx="98" cy="94" r="1.7"/><circle cx="173" cy="57" r="1.4"/><circle cx="300" cy="160" r="1.5"/><circle cx="58" cy="174" r="1.3"/><path d="m138 128 1.5 4.5 4.5 1.5-4.5 1.5-1.5 4.5-1.5-4.5-4.5-1.5 4.5-1.5Z"/></g>
+                <path class="hill-back" d="m-30 283 80-82 65 47 89-99 101 106 76-30v190H-30Z"/>
+                <path class="hill-mid" d="m-30 294 109-37 72 41 83-74 158 104v90H-30Z"/>
+                <path class="hill-front" d="M-20 333c75-34 110 9 174-1s119-48 226 4v80H-20Z"/>
+              </svg>
+              <span class="portrait-initials" aria-hidden="true">PB</span>
+              <span class="portrait-label" aria-hidden="true">A little perspective<br>from the mountains.</span>
+            </div>
+            <figcaption class="portrait-caption">ROOTED IN CURIOSITY.</figcaption>
+          </figure>
+        </header>
+
+        <section class="section" id="work" aria-labelledby="work-title">
+          <div class="section-heading"><h2 id="work-title">Selected work</h2><span class="eyebrow">01 — 03 / Projects</span></div>
+          <div class="projects">
+            <article class="project" aria-labelledby="nyaya-title">
+              <span class="project-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="M12 3v17M7 21h10M5 6h14M5 6l-3 7h6L5 6Zm14 0-3 7h6l-3-7Z"/></svg></span>
+              <div><h3 id="nyaya-title">NyayaAI</h3><p>An Indian legal RAG assistant that retrieves evidence from official PDFs and produces source-linked answers, with validation for unsupported citations.</p><p class="project-stack">Python · FastAPI · pgvector</p></div>
+              <div class="project-links"><a class="project-link" href="https://nyaya-ai-brown.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open NyayaAI live app (new tab)">Live <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="project-link" href="https://github.com/belwalparth/NyayaAI" target="_blank" rel="noopener noreferrer" aria-label="NyayaAI source code (new tab)">Code</a></div>
+            </article>
+            <article class="project" aria-labelledby="kanban-title">
+              <span class="project-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16m6-16v16M5.5 8h1m5 0h1m5 0h1m-13 4h1m5 0h1"/></svg></span>
+              <div><h3 id="kanban-title">AI-Powered Kanban Board</h3><p>Natural-language task creation and updates, backed by persistent PostgreSQL boards and validated edits. The resume reports 471 passing automated tests.</p><p class="project-stack">FastAPI · Next.js · PostgreSQL</p></div>
+              <div class="project-links"><a class="project-link" href="https://kanban-app-seven-nu.vercel.app/" target="_blank" rel="noopener noreferrer" aria-label="Open AI-Powered Kanban Board live app (new tab)">Live <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a class="project-link" href="https://github.com/belwalparth/kanban_app" target="_blank" rel="noopener noreferrer" aria-label="AI-Powered Kanban Board source code (new tab)">Code</a></div>
+            </article>
+            <article class="project" aria-labelledby="fraud-title">
+              <span class="project-icon" aria-hidden="true"><svg class="icon" viewBox="0 0 24 24"><path d="m12 3 8 3v6c0 4-8 9-8 9s-8-5-8-9V6l8-3Z"/><path d="m8 12 3 3 5-6"/></svg></span>
+              <div><h3 id="fraud-title">Credit Card Fraud Detection</h3><p>Exploring imbalanced classification with Logistic Regression and Random Forest, using cross-validation and threshold tuning to evaluate fraud detection.</p><p class="project-stack">Python · Pandas · Scikit-learn</p></div>
+              <div class="project-links"><a class="project-link" href="https://github.com/belwalparth/Machine-learning_Credit_fraud_prediction" target="_blank" rel="noopener noreferrer" aria-label="Credit Card Fraud Detection source code (new tab)">Code <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+            </article>
+          </div>
+        </section>
+
+        <div class="section about-grid">
+          <section id="about" aria-labelledby="about-title">
+            <h2 id="about-title">A bit of background</h2>
+            <p class="education-name">BITS Pilani</p>
+            <p class="education-degree">B.E. Electronics and Instrumentation Engineering</p>
+            <p class="education-meta">2021 — 2025 · Pilani, Rajasthan</p>
+          </section>
+          <section class="contact-block" id="contact" aria-labelledby="contact-title">
+            <h2 id="contact-title">Let’s connect.</h2>
+            <p class="contact-intro">Have a question about my work or an idea to share? I’d love to hear it.</p>
+            <address class="contacts">
+              <a href="mailto:f20212707p@alumni.bits-pilani.ac.in"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 6 9 7 9-7"/></svg><span class="contact-text">f20212707p@alumni.bits-pilani.ac.in</span></a>
+              <a href="tel:+918920227844"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m7 3 3 5-3 3c1 3 3 5 6 6l3-3 5 3-1 4C11 22 2 13 3 4l4-1Z"/></svg><span>+91 8920227844</span></a>
+            </address>
+            <div class="social-links"><a href="https://github.com/belwalparth" target="_blank" rel="noopener noreferrer" aria-label="Parth Belwal on GitHub (new tab)">GitHub <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a><a href="https://www.linkedin.com/in/parth-belwal-960b85430/" target="_blank" rel="noopener noreferrer" aria-label="Parth Belwal on LinkedIn (new tab)">LinkedIn <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 18 18 6M6 6h12v12"/></svg></a></div>
+          </section>
+        </div>
+        <footer class="closing"><p>Curiosity, a little code, and a lot of iteration.</p><a href="https://github.com/belwalparth" target="_blank" rel="noopener noreferrer" aria-label="Explore more of Parth's work on GitHub (new tab)">More on GitHub <span aria-hidden="true">↗</span></a></footer>
+      </article>
+    </main>
+    <footer class="site-footer"><span>© <span id="year">2026</span> Parth Belwal</span><span class="footer-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8-4 4 4 4m14-8 4 4-4 4M14 4l-4 16"/></svg>Made with care. From Nainital.</span></footer>
+    <p class="sr-only" id="theme-status" role="status"></p>
+  </div>
+  <script>
+    (() => {
+      'use strict';
+      const root = document.documentElement;
+      const media = matchMedia('(prefers-color-scheme: dark)');
+      const toggle = document.getElementById('theme-toggle');
+      const reset = document.getElementById('system-theme');
+      let explicit = null;
+      try {
+        const saved = localStorage.getItem('avefold-theme');
+        if (saved === 'dark' || saved === 'light') explicit = saved;
+      } catch {}
+
+      function applyTheme(announce = false) {
+        const dark = (explicit || (media.matches ? 'dark' : 'light')) === 'dark';
+        root.dataset.theme = dark ? 'dark' : 'light';
+        toggle.setAttribute('aria-pressed', String(dark));
+        reset.setAttribute('aria-label', explicit ? 'Use system theme' : 'Using system theme');
+        reset.title = explicit ? 'Use system theme' : 'Following your system theme';
+        document.getElementById('theme-color').content = dark ? '#111d27' : '#edf1ef';
+        if (announce) document.getElementById('theme-status').textContent = `${dark ? 'Night' : 'Day'} mode${explicit ? '' : ', following your system'}.`;
+      }
+      toggle.addEventListener('click', () => {
+        explicit = root.dataset.theme === 'dark' ? 'light' : 'dark';
+        try { localStorage.setItem('avefold-theme', explicit); } catch {}
+        applyTheme(true);
+      });
+      reset.addEventListener('click', () => {
+        explicit = null;
+        try { localStorage.removeItem('avefold-theme'); } catch {}
+        applyTheme(true);
+      });
+      media.addEventListener('change', () => { if (!explicit) applyTheme(); });
+      window.addEventListener('storage', event => {
+        if (event.key === 'avefold-theme' || event.key === null) {
+          explicit = event.newValue === 'dark' || event.newValue === 'light' ? event.newValue : null;
+          applyTheme();
+        }
+      });
+      document.getElementById('year').textContent = new Date().getFullYear();
+      applyTheme();
+      document.getElementById('theme-controls').hidden = false;
+    })();
+  </script>
+</body>
+</html>
