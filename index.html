@@ -310,7 +310,7 @@
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="site-wrap">
     <header class="site-header">
-      <a href="#main" class="brand" aria-label="Parth Belwal, profile">
+      <a href="#main" class="brand" aria-label="pb. Parth Belwal, profile">
         <span class="brand-mark" aria-hidden="true">pb.</span>
         <span class="brand-name">Parth Belwal</span>
       </a>
@@ -327,7 +327,7 @@
               <svg class="icon moon-icon" viewBox="0 0 24 24"><path d="M20 15A9 9 0 0 1 9 4a9 9 0 1 0 11 11Z"/></svg>
             </span>
           </button>
-          <button type="button" class="system-theme" id="system-theme" aria-label="Use system theme">Auto</button>
+          <button type="button" class="system-theme" id="system-theme" aria-label="Auto — use system theme">Auto</button>
         </div>
       </div>
     </header>
@@ -409,7 +409,7 @@
             <p class="copy-status" id="copy-status" role="status" hidden></p>
           </section>
         </div>
-        <footer class="closing"><p>Curiosity, a little code, and a lot of iteration.</p><a href="https://github.com/belwalparth" target="_blank" rel="noopener noreferrer" aria-label="Explore more of Parth's work on GitHub (new tab)">More on GitHub <span aria-hidden="true">↗</span></a></footer>
+        <footer class="closing"><p>Curiosity, a little code, and a lot of iteration.</p><a href="https://github.com/belwalparth" target="_blank" rel="noopener noreferrer" aria-label="More on GitHub (Parth Belwal's profile, new tab)">More on GitHub <span aria-hidden="true">↗</span></a></footer>
       </article>
     </main>
     <footer class="site-footer"><span>© <span id="year">2026</span> Parth Belwal</span><span class="footer-note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 8-4 4 4 4m14-8 4 4-4 4M14 4l-4 16"/></svg>Made with care. From Nainital.</span></footer>
@@ -458,7 +458,7 @@
         const dark = (explicit || (media.matches ? 'dark' : 'light')) === 'dark';
         root.dataset.theme = dark ? 'dark' : 'light';
         toggle.setAttribute('aria-pressed', String(dark));
-        reset.setAttribute('aria-label', explicit ? 'Use system theme' : 'Using system theme');
+        reset.setAttribute('aria-label', explicit ? 'Auto — use system theme' : 'Auto — using system theme');
         reset.title = explicit ? 'Use system theme' : 'Following your system theme';
         document.getElementById('theme-color').content = dark ? '#111d27' : '#edf1ef';
         if (announce) document.getElementById('theme-status').textContent = `${dark ? 'Night' : 'Day'} mode${explicit ? '' : ', following your system'}.`;

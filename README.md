@@ -2,7 +2,7 @@
 
 Implementation of the developer profile in [PLAN.md](PLAN.md).
 
-Current checkpoint: the profile, day/night themes, resume chat interface and copy-email action are implemented and internally reviewed. Final release verification and hosting setup remain. See [REVIEW.md](REVIEW.md) for evidence and remaining checks.
+Live: **https://avefold-five.vercel.app/**. The profile, day/night themes, resume chat interface and copy-email action are deployed and verified. See [REVIEW.md](REVIEW.md) for release evidence and device/browser coverage limits.
 
 ## Preview
 
@@ -46,11 +46,26 @@ The model defaults to `gpt-5.4-nano`, with reasoning disabled, at most seven con
 
 `npm run dev` serves the profile and `/api/chat` at `http://localhost:3000`. The development server binds to loopback and serves only explicitly allowed frontend files. It loads `.env` without displaying its values. In-memory limits are allowed only through this local adapter. Chat uses the same-origin `/api/chat` endpoint, a 25-second client timeout and a 20-second provider timeout. Up to three completed exchanges are included as context; older pairs are dropped as needed to respect character and UTF-8 byte budgets.
 
-The hosted Vercel function is [api/chat.mjs](api/chat.mjs). It uses the shared handler in `lib/chat.mjs`. Configure `OPENAI_API_KEY`, `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in the hosting environment. Hosted chat returns an unavailable response until shared Redis limits are configured. Never expose the local development server as a public deployment.
+The hosted Vercel function is [api/chat.js](api/chat.js). It uses the shared handler in `lib/chat.mjs`. Configure `OPENAI_API_KEY`, `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` in the hosting environment, or use the Vercel Marketplace's injected `KV_REST_API_URL` and `KV_REST_API_TOKEN`. Hosted chat returns an unavailable response until shared Redis limits are configured. Never expose the local development server as a public deployment.
 
 Shared limits reserve six requests per IP per minute and 100 total requests per UTC day using one atomic Redis Lua command. `CHAT_DAILY_LIMIT` can change the daily ceiling; `RATE_LIMIT_PREFIX` isolates this site's counters in a shared database. Failed provider calls still consume a reservation. Fixed windows can allow bursts near boundaries. Origin checks supplement these limits and are not visitor authentication.
 
-`npm run build` copies only `index.html` and the supplied PDF into `public/`. Hosting configuration publishes this directory and the separate serverless endpoint. No deployment has been performed.
+`npm run build` copies only `index.html` and the supplied PDF into `public/`. Hosting configuration publishes this directory and the separate serverless endpoint. `.vercelignore` excludes credentials, local artifacts and review material from source uploads.
+
+Production is the `avefold` project in the `belwalparth` team, backed by the `avefold-limits` Upstash Redis free-plan resource in `iad1`. Automatic paid upgrades were disabled during provisioning. The server uses `gpt-5.4-nano`; the configured site-wide limit is 100 requests per UTC day, with six requests per IP per minute.
+
+For a subsequent manual release, verify the project and stage a production build before promoting the tested deployment URL:
+
+```sh
+vercel project inspect --scope belwalparth --non-interactive
+vercel deploy --prod --skip-domain --scope belwalparth --yes
+vercel curl / --deployment <deployment-url> --scope belwalparth
+vercel promote <deployment-url> --scope belwalparth --yes
+```
+
+Git-based automatic deployment is not connected. Local deployment source includes the working-tree changes; do not assume a Git push updates this site. Protected unique deployment URLs can be checked with `vercel curl`; the public production alias above does not need authentication.
+
+The explicit shared-storage check is `scripts/check-redis.mjs`. Load the Redis environment through an ignored local env file when running it. It uses expiring, isolated counter namespaces, tests concurrent minute/day ceilings, makes no OpenAI calls, and does not log credentials. Never commit pulled environment files.
 
 ## Content maintenance
 

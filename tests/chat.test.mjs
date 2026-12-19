@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { handleChat, validateMessages, MAX_BODY_BYTES } from '../lib/chat.mjs';
 import { reserveUsage, RESERVE_SCRIPT } from '../lib/limits.mjs';
 import { resume, instructions } from '../lib/resume.mjs';
-import route from '../api/chat.mjs';
+import route from '../api/chat.js';
 
 const env = { OPENAI_API_KEY: 'test-key-not-real', OPENAI_MODEL: 'gpt-5.4-nano' };
 const user = content => ({ role: 'user', content });
@@ -151,4 +151,16 @@ test('Redis failure or invalid configuration fails closed', async () => {
     await assert.rejects(reserveUsage('ip', { env: redisEnv, fetchImpl: async () => response }), /limits_unavailable/);
   }
   await assert.rejects(reserveUsage('ip', { env: { ...redisEnv, CHAT_DAILY_LIMIT: '-1' } }), /limits_config/);
+});
+
+test('Vercel Marketplace Redis variables work without manual renaming', async () => {
+  const result = await reserveUsage('test-ip', {
+    env: { KV_REST_API_URL: 'https://marketplace.example.test', KV_REST_API_TOKEN: 'test-marketplace-token' },
+    fetchImpl: async (url, options) => {
+      assert.equal(url.origin, 'https://marketplace.example.test');
+      assert.equal(options.headers.Authorization, 'Bearer test-marketplace-token');
+      return Response.json({ result: 0 });
+    }
+  });
+  assert.equal(result.allowed, true);
 });

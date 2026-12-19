@@ -78,7 +78,7 @@ Next reviewable stage: accessible chat UI and copy-email interaction, validated 
 
 ## Checkpoint 3 — resume chat UI and copy email
 
-Status: internally reviewed; awaiting user review before final release verification and hosting setup.
+Status: internally reviewed; user authorized release verification and hosting with “proceed to deployment.” See checkpoint 4 for the production result.
 
 ### Implemented
 
@@ -119,3 +119,41 @@ Status: internally reviewed; awaiting user review before final release verificat
 - No external deployment was created. Local review is available at http://localhost:3000 while the development server runs.
 
 Next reviewable stage: final release verification and hosting preparation; provide a concrete deployment result for approval before publishing.
+
+## Checkpoint 4 — production deployment
+
+Status: deployed and verified on 19 December 2026, following the user's explicit deployment instruction. Upstash terms acceptance was completed by the user before resource provisioning.
+
+### Deployment
+
+- Public URL: https://avefold-five.vercel.app/ (also https://avefold-belwalparth.vercel.app/).
+- Team/project: `belwalparth/avefold`, project ID `prj_rAX1f0bkJrkaR8Y2WzrYUOnl7fme`.
+- Final deployment: `dpl_BxpwY8AFDkWnhDGxhqQX6nmVSWPz`, READY, production. Unique protected build URL: https://avefold-5fybgrerl-belwalparth.vercel.app/.
+- Framework: plain static HTML plus Node.js 26 Vercel Function. Final remote build completed in approximately 7 seconds before promotion.
+- Deployment source: local working tree based on commit `efee70b`, including uncommitted implementation changes. Git automatic deployment is not connected.
+- Server key configured as a Vercel Secret, with `gpt-5.4-nano` and the 100-request daily ceiling. Credentials and generated environment files remain ignored and excluded from uploads.
+- Provisioned `avefold-limits` using Upstash's free plan, primary region `iad1`, with automatic paid upgrades disabled. Marketplace variables are supported alongside direct Upstash variable names.
+
+### Verification
+
+- 26 backend tests passed, including an added Marketplace environment-name compatibility check. The 21 browser behavior checks also passed on the public site with mocked provider/clipboard operations: 47 automated checks total.
+- Real Redis integration checks passed: seven concurrent reservations accepted six under the minute ceiling; three distinct synthetic clients accepted two under a test shared daily ceiling. These used isolated expiring namespaces and zero OpenAI calls.
+- Four small hosted `gpt-5.4-nano` requests passed: education, fraud evaluation context, refusal to invent an employer/salary, and a real browser education question on the public alias. The fraud answer retained 699,960 transactions, 1.67% fraud, 3-fold cross-validation/threshold tuning, and held-out F1 0.3063. This is representative grounding evidence rather than a proof of model correctness.
+- Public access required no Vercel login. Homepage and resume returned 200; `.env` and server-source URLs returned 404; GET chat returned 405; malformed JSON returned 400; a cross-origin POST returned 403. The staged build returned 503 before Redis setup, then hosted chat returned 200 after setup.
+- The real production browser request went to same-origin `/api/chat` and returned 200. No browser request to OpenAI was observed; no page errors were reported.
+- Get in touch navigated to `#contact` and focused the contact section on the public site.
+- HTTPS/HSTS and the configured CSP were present. The served page did not contain the actual configured API key. No credential files are Git-tracked.
+- Final mobile Lighthouse 13.9.1 audit, 2026-12-19 16:04:58 UTC: performance 99, accessibility 100, best practices 100, SEO 100. FCP/LCP approximately 1.2 seconds, CLS 0, total blocking time 0ms. Full local report: `.vercel/lighthouse-final.json` (ignored).
+- Production error-log scan returned zero error-level records over the checked ten-minute window. Standard Vercel runtime logs are available; external alerting/drains were not configured or verified as part of this release.
+
+### Release fixes
+
+- Resolved function discovery by switching the entry point to `api/chat.js` under the package's ES-module setting, and using conventional deployment exclusions.
+- Added support for Marketplace-injected `KV_REST_API_URL` / `KV_REST_API_TOKEN` and tested actual atomic Redis reservations.
+- Addressed Lighthouse label-in-name findings for the brand, Auto theme button and GitHub footer link. The final audit passed that check. The final patch affected labels only; server logic was unchanged from the live-tested chat build.
+
+### Remaining coverage limits
+
+- Firefox, WebKit, physical mobile keyboard behavior, real browser zoom and manual screen-reader checks were not performed. Chromium, automated accessibility scans and Lighthouse do not establish complete accessibility or device coverage.
+- The live grounding sample does not cover every planned question or all prompt-injection variations. Model mistakes remain possible; the UI labels answers as AI-generated and asks visitors to check the resume.
+- Custom domains, external monitoring and Git-based automatic deployment are outside the completed deployment setup. The provided `vercel.app` production aliases are live.

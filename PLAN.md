@@ -1,6 +1,6 @@
 # Developer profile card implementation plan
 
-Status: resume content/backend and profile/design checkpoints are approved. The chat interface, live endpoint integration and copy-email action are implemented and internally reviewed, awaiting the third checkpoint approval. Final release verification, shared Redis configuration and deployment are pending. See REVIEW.md for stage evidence and remaining checks.
+Status: deployed to production at https://avefold-five.vercel.app/. Profile, themes, chat, copy-email action, shared Redis limits and hosted checks are complete. Final Lighthouse scores are 99 performance / 100 accessibility / 100 best practices / 100 SEO. See REVIEW.md for release evidence and remaining browser/device coverage limits.
 
 Review workflow: perform an internal review, fix findings, report evidence, and pause for the user's review and approval before starting the next stage.
 

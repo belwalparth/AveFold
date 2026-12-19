@@ -1,0 +1,19 @@
+# Keep credentials, local artifacts and review material off the deployment upload.
+.env*
+.git
+.agents
+.codex
+.aws
+.vercel
+node_modules
+public
+artifacts
+tests
+README.md
+REVIEW.md
+PLAN.md
+scripts/browser-checks.js
+scripts/review-browser.mjs
+scripts/dev.mjs
+scripts/live-smoke.mjs
+scripts/check-redis.mjs
